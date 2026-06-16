@@ -1,0 +1,532 @@
+:root {
+    --orange: #FF8C1A;
+    --orange-light: #FFB366;
+    --orange-dark: #CC6600;
+    --amber: #FFAA44;
+    --white: #FFFFFF;
+    --gray-dark: #575E75;
+    --gray-light: #F4F4F4;
+
+    --bg-dark: #1A130C; /* Tom escuro levemente aquecido */
+    --bg-card: #2B1E11; /* Tom de card aquecido */
+
+    --bg: #1A130C;
+    --bg-2: #2B1E11;
+    --card: rgba(43, 30, 17, 0.88);
+    --text: #FFFFFF;
+    --muted: #F4F4F4;
+    --border: rgba(255, 140, 26, 0.35);
+    --shadow: 0 0 25px rgba(255, 140, 26, 0.22);
+}
+
+/* =========================
+   RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(255, 140, 26, 0.18), transparent 35%),
+        radial-gradient(circle at top right, rgba(255, 170, 68, 0.18), transparent 35%),
+        linear-gradient(135deg, #1A130C, #2B1E11 55%, #1A130C);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 38px 38px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 7%;
+    background: rgba(26, 19, 12, 0.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.logo-link {
+    text-decoration: none;
+    color: var(--text);
+}
+
+.logo-link h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    letter-spacing: 2px;
+    color: var(--orange);
+    text-shadow: 0 0 14px var(--orange);
+}
+
+nav {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    transition: 0.25s ease;
+}
+
+nav a:hover {
+    color: var(--white);
+    background: var(--orange);
+    box-shadow: 0 0 18px var(--orange);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   MAIN
+========================= */
+main {
+    width: min(1180px, 92%);
+    margin: 0 auto;
+}
+
+/* =========================
+   HERO / GUITAR HERO
+========================= */
+.guitar {
+    min-height: 82vh;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 38px;
+    padding: 65px 0 40px;
+}
+
+.boto,
+.imgguitar,
+.sec1,
+.card,
+footer {
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, rgba(43, 30, 17, 0.95), rgba(26, 19, 12, 0.88));
+    box-shadow: var(--shadow);
+    border-radius: 26px;
+}
+
+.boto {
+    padding: clamp(24px, 4vw, 42px);
+    position: relative;
+    overflow: hidden;
+}
+
+.boto::after {
+    content: "GAME ON";
+    position: absolute;
+    right: -26px;
+    bottom: 14px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.3rem, 8vw, 5rem);
+    color: rgba(255, 255, 255, 0.035);
+    transform: rotate(-8deg);
+}
+
+.todo h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.4rem, 7vw, 5rem);
+    line-height: 1;
+    margin-bottom: 18px;
+    background: linear-gradient(90deg, var(--orange-light), var(--orange), var(--orange-dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 22px rgba(255, 140, 26, 0.2);
+}
+
+p,
+li {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* =========================
+   OPÇÕES DE JOGO
+========================= */
+.opcoes-jogo {
+    margin: 24px 0;
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 140, 26, 0.35);
+    background: rgba(255, 140, 26, 0.08);
+}
+
+.opcoes-jogo ul {
+    list-style: none;
+    margin-top: 8px;
+}
+
+.opcoes-jogo i {
+    color: var(--orange);
+    margin-right: 8px;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+.card-btn,
+.card-btn2 {
+    cursor: pointer;
+    border: none;
+    color: var(--white);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-dark));
+    box-shadow: 0 0 18px rgba(255, 140, 26, 0.35);
+    transition: 0.25s ease;
+}
+
+.card-btn2 {
+    padding: 14px 26px;
+    font-size: 1rem;
+}
+
+.card-btn {
+    width: calc(100% - 32px);
+    margin: 0 16px 18px;
+    padding: 12px 16px;
+}
+
+.card-btn:hover,
+.card-btn2:hover {
+    transform: translateY(-3px) scale(1.02);
+    background: linear-gradient(90deg, var(--orange-light), var(--orange));
+    box-shadow: 0 0 25px var(--orange);
+}
+
+/* =========================
+   IMAGEM HERO
+========================= */
+.imgguitar {
+    padding: 18px;
+    min-height: 360px;
+    display: grid;
+    place-items: center;
+}
+
+.hero {
+    width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 22px rgba(255, 140, 26, 0.35));
+}
+
+/* =========================
+   SEÇÃO TÍTULO
+========================= */
+.sec1 {
+    text-align: center;
+    padding: 34px 24px;
+    margin: 24px 0 32px;
+}
+
+.sec1 h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    margin-bottom: 8px;
+    color: var(--orange);
+    text-shadow: 0 0 16px var(--orange);
+}
+
+.contador {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(255, 140, 26, 0.08);
+    border: 1px solid var(--border);
+    color: var(--orange-light);
+    font-weight: 700;
+}
+
+/* =========================
+   GRID DOS JOGOS
+========================= */
+.sec2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    padding-bottom: 48px;
+}
+
+/* =========================
+   CARDS
+========================= */
+.card {
+    overflow: hidden;
+    position: relative;
+    transition: 0.28s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 170, 68, 0.17), transparent 40%, rgba(255, 140, 26, 0.16));
+    opacity: 0;
+    transition: 0.28s ease;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255, 140, 26, 0.65);
+    box-shadow: 0 0 30px rgba(255, 140, 26, 0.28);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card-img,
+.placeholder-img {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    display: block;
+    background: var(--bg-card);
+}
+
+.placeholder-img {
+    display: grid;
+    place-items: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.8rem;
+    color: var(--orange);
+    text-shadow: 0 0 16px var(--orange);
+}
+
+.card-box {
+    min-height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+}
+
+.card-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    color: var(--white);
+}
+
+.card.vazio {
+    border-style: dashed;
+    opacity: 0.9;
+}
+
+.card.vazio .card-title {
+    color: var(--gray-light);
+}
+
+.tag-vazio {
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 0.78rem;
+    color: var(--orange);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    width: min(1180px, 92%);
+    margin: 18px auto 32px;
+    padding: 28px;
+    display: grid;
+    gap: 22px;
+    justify-items: center;
+    text-align: center;
+}
+
+.siteetec {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--amber);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.siteetec:hover {
+    color: var(--orange);
+}
+
+#redes {
+    display: flex;
+    gap: 18px;
+}
+
+.social {
+    font-size: 2rem;
+    color: var(--text);
+    transition: 0.25s ease;
+}
+
+.social:hover {
+    color: var(--orange);
+    transform: translateY(-3px) scale(1.08);
+    text-shadow: 0 0 16px var(--orange);
+}
+
+.centerS {
+    max-width: 520px;
+    width: 100%;
+    background: rgba(255,255,255,0.9);
+    border-radius: 12px;
+    padding: 8px;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+@media (max-width: 820px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 16px 5%;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    .guitar {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 36px;
+    }
+
+    .imgguitar {
+        min-height: 240px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 14px 4%;
+        gap: 12px;
+    }
+
+    nav {
+        gap: 8px;
+        width: 100%;
+        justify-content: center;
+    }
+
+    nav a {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+        width: 45%; /* Faz os links virarem blocos organizados lado a lado */
+        text-align: center;
+    }
+
+    .guitar {
+        gap: 20px;
+        padding-top: 20px;
+    }
+
+    .boto {
+        padding: 20px 16px;
+        border-radius: 18px;
+    }
+
+    /* Evita que a marca d'água traseira quebre o layout visual em telas muito finas */
+    .boto::after {
+        display: none; 
+    }
+
+    .todo h1 {
+        margin-bottom: 12px;
+    }
+
+    .opcoes-jogo {
+        padding: 12px;
+        margin: 16px 0;
+    }
+
+    .card-btn2 {
+        width: 100%;
+        text-align: center;
+        padding: 12px 20px;
+    }
+
+    .imgguitar {
+        min-height: 200px;
+        padding: 10px;
+        border-radius: 18px;
+    }
+
+    .sec1 {
+        padding: 24px 16px;
+        margin: 16px 0 24px;
+        border-radius: 18px;
+    }
+
+    /* Grid de cards vira uma coluna única perfeita no celular */
+    .sec2 {
+        grid-template-columns: 1fr; 
+        gap: 16px;
+        padding-bottom: 32px;
+    }
+
+    .card {
+        border-radius: 18px;
+    }
+
+    .card-img, 
+    .placeholder-img {
+        height: 150px;
+    }
+
+    footer {
+        padding: 20px 16px;
+        border-radius: 18px;
+        gap: 16px;
+    }
+    
+    .centerS {
+        padding: 6px;
+    }
+}
